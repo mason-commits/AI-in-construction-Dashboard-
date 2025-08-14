@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI in Construction — Interactive Dashboard (Aug 2025)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <h1>AI in Construction — Interactive Dashboard</h1>
+      <p class="subtitle">Office to field • Focus on LLMs, CV, and robotics • Bias toward commercial/industrial electrical</p>
+      <div class="meta">Last updated: 2025-08-14</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="summary">
+      <h2>Executive summary</h2>
+      <ul>
+        <li><strong>Copilots are built into PM stacks</strong> (ACC/Procore/Oracle). Search → summarize → draft RFIs/submittals with citations.</li>
+        <li><strong>Reality capture</strong> now drives <em>progress analytics</em> you can tie to pay apps, not just documentation.</li>
+        <li><strong>Task robotics</strong> (layout printing, overhead drilling, trenching) delivers ROI before general jobsite autonomy.</li>
+        <li><strong>Safety AI</strong> is shifting from reactive to predictive via photos, sensors, and wearables.</li>
+        <li><strong>Electrical wins</strong>: estimating/takeoff, layout/installation, progress verification, closeout.</li>
+      </ul>
+    </section>
+
+    <section class="filters">
+      <h2>Implementation map</h2>
+      <div class="filter-row">
+        <label>Stage
+          <select id="stageFilter"><option value="">All</option></select>
+        </label>
+        <label>AI Type
+          <select id="typeFilter"><option value="">All</option></select>
+        </label>
+        <label>Maturity
+          <select id="maturityFilter"><option value="">All</option></select>
+        </label>
+        <label>Electrical Relevance
+          <select id="relevanceFilter"><option value="">All</option></select>
+        </label>
+        <label class="search-label">Search
+          <input id="searchInput" type="search" placeholder="Product, task, notes, company…">
+        </label>
+        <div class="btn-row">
+          <button id="resetBtn" class="secondary">Reset</button>
+          <button id="exportBtn">Export CSV</button>
+          <button id="printBtn" class="secondary">Print</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="implTable">
+          <thead>
+            <tr>
+              <th data-key="Stage">Stage</th>
+              <th data-key="Task">Task</th>
+              <th data-key="Product">Product</th>
+              <th data-key="Company">Company</th>
+              <th data-key="AI Type">AI Type</th>
+              <th data-key="What it does">What it does</th>
+              <th data-key="Evidence">Evidence</th>
+              <th data-key="Maturity">Maturity</th>
+              <th data-key="Electrical Relevance">Electrical Relevance</th>
+              <th data-key="Notes">Notes</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="charts">
+        <div class="chart-card">
+          <h3>Implementations by Stage</h3>
+          <canvas id="stageChart"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Implementations by AI Type</h3>
+          <canvas id="typeChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="roadmap">
+      <h2>Future use cases (5–10 years)</h2>
+      <div class="horizons">
+        <div class="horizon">
+          <div class="h-title">Now (0–2 yrs)</div>
+          <ul>
+            <li>Copilots expand from answers to actions (draft RFIs, propose submittals, suggest schedule updates).</li>
+            <li>Capture → progress → controls loop tightens; automated percent‑complete.</li>
+            <li>Task robotics scale: layout, overhead drilling, rebar tying service models.</li>
+          </ul>
+        </div>
+        <div class="horizon">
+          <div class="h-title">Next (2–5 yrs)</div>
+          <ul>
+            <li>Agentic AI orchestrates cross‑tool workflows with human approvals.</li>
+            <li>Autonomy expands in constrained scopes (solar, trenching, repetitive cells).</li>
+            <li>Subsurface mapping becomes standard on complex projects.</li>
+          </ul>
+        </div>
+        <div class="horizon">
+          <div class="h-title">Later (5–10 yrs)</div>
+          <ul>
+            <li>Closed‑loop digital twins drive QA/QC, model‑based pay, and automated closeout.</li>
+            <li>Robotic install for repetitive MEP tasks becomes common on mega projects.</li>
+            <li>Spec/code copilots validate drawings/models pre‑permit.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="footer-notes">
+      <p><strong>How to use:</strong> Filter or search to focus on your scope. Export the filtered view to CSV. Click Evidence links to vet vendors.</p>
+      <p class="small">This is a static single‑page app. External links/charts load from CDNs. Replace the dataset in <code>app.js</code> to customize.</p>
+    </section>
+  </main>
+
+  <script>const DATA = [{"Stage": "Preconstruction / Estimating", "Task": "2D takeoff & quantities", "Product": "Togal.AI", "Company": "Togal.AI", "AI Type": "CV/ML + LLM assist", "What it does": "Automates plan takeoffs and quantities; integrates with Procore.", "Evidence": "https://www.togal.ai/", "Maturity": "Mature (2025)", "Electrical Relevance": "High", "Notes": "Useful for electrical counts and room-based quantities"}, {"Stage": "Preconstruction / Estimating", "Task": "Contract review", "Product": "Document Crunch (CrunchAI)", "Company": "Document Crunch", "AI Type": "LLM", "What it does": "Flags risk clauses and summarizes contract language.", "Evidence": "https://www.documentcrunch.com/crunch-ai", "Maturity": "Mature (2025)", "Electrical Relevance": "High", "Notes": "Accelerates risk review, flow-downs"}, {"Stage": "Preconstruction / Spec mgmt", "Task": "Submittal log automation", "Product": "AutoSpecs (Pype)", "Company": "Autodesk", "AI Type": "ML/NLP", "What it does": "Reads specs and creates submittal registers; identifies missing requirements.", "Evidence": "https://construction.autodesk.co.uk/tools/autospecs-construction-submittal-log/", "Maturity": "Mature", "Electrical Relevance": "High", "Notes": "ACC-integrated"}, {"Stage": "Project Controls / Scheduling", "Task": "Generative optioneering", "Product": "ALICE Technologies", "Company": "ALICE Technologies", "AI Type": "Optimization/ML", "What it does": "Generates and optimizes schedule scenarios from BIM or P6/MSP.", "Evidence": "https://www.alicetechnologies.com/home", "Maturity": "Mature", "Electrical Relevance": "Medium", "Notes": "Useful on complex phased installs"}, {"Stage": "Project Controls / Scheduling", "Task": "Schedule risk forecasting", "Product": "nPlan", "Company": "nPlan", "AI Type": "ML (deep learning)", "What it does": "Predicts schedule risk from 750k+ historical schedules.", "Evidence": "https://www.nplan.io/", "Maturity": "Mature", "Electrical Relevance": "Medium", "Notes": "Used on HS2/LNG Canada etc."}, {"Stage": "Design & VDC", "Task": "Design copilot for site/civil", "Product": "OpenSite+ Copilot", "Company": "Bentley Systems", "AI Type": "LLM + Generative", "What it does": "Natural-language design assistant connected to iTwin digital twin.", "Evidence": "https://www.bentley.com/news/bentley-systems-announces-generative-ai-game-changer-for-civil-site-design/", "Maturity": "Emerging (2024–25)", "Electrical Relevance": "Medium", "Notes": "Infrastructure/site works linkage"}, {"Stage": "PM / All phases", "Task": "Cross-project search & Q&A", "Product": "Procore Copilot Search", "Company": "Procore", "AI Type": "LLM/RAG", "What it does": "Natural-language answers from RFIs, Submittals, Specs, Drawings, etc.", "Evidence": "https://www.procore.com/whats-new/ai-powered-insights-to-find-answers-and-save-time-with-copilot-search", "Maturity": "GA 2025", "Electrical Relevance": "High", "Notes": "Reduces time spent hunting info"}, {"Stage": "PM / Risk", "Task": "Predictive risk analytics", "Product": "Construction IQ", "Company": "Autodesk Construction Cloud", "AI Type": "ML", "What it does": "Predicts safety/quality/risk hotspots from project data.", "Evidence": "https://construction.autodesk.com/tools/construction-iq/", "Maturity": "Mature", "Electrical Relevance": "High", "Notes": "Focus on risk prioritization"}, {"Stage": "Reality Capture / Progress", "Task": "360 capture + progress tracking", "Product": "OpenSpace Progress Tracking", "Company": "OpenSpace", "AI Type": "CV/ML", "What it does": "Milestone-based progress tracking integrated with Disperse.", "Evidence": "https://www.openspace.ai/press-releases/progress-tracking-disperse/", "Maturity": "New (June 2025)", "Electrical Relevance": "High", "Notes": "Reduces manual progress walks"}, {"Stage": "Reality Capture / Progress", "Task": "Hardhat camera CV progress", "Product": "Buildots", "Company": "Buildots", "AI Type": "CV/ML + LLM assist", "What it does": "Turns site video into progress and issue tracking; ACC integration.", "Evidence": "https://www.engineering.com/buildots-raises-45m-to-scale-ai-in-construction-operations/", "Maturity": "Scaling (2025)", "Electrical Relevance": "High", "Notes": "Autodesk integration expanding"}, {"Stage": "Reality Capture / Progress", "Task": "Drone + 360 progress AI", "Product": "DroneDeploy Progress AI", "Company": "DroneDeploy", "AI Type": "VLM/CV", "What it does": "Automates progress reports from drone/360 data, no BIM required.", "Evidence": "https://www.dronedeploy.com/product/progress-ai", "Maturity": "New (July 2025)", "Electrical Relevance": "Medium", "Notes": "Useful for exteriors/sites"}, {"Stage": "Reality Capture / Progress", "Task": "360 photo progress mgmt", "Product": "HoloBuilder (Sphere XG)", "Company": "FARO/HoloBuilder", "AI Type": "CV/ML", "What it does": "360 progress documentation platform integrated with FARO ecosystem.", "Evidence": "https://www.faro.com/en/Products/Software/HoloBuilder-Software", "Maturity": "Mature", "Electrical Relevance": "High", "Notes": "Enterprise deployments"}, {"Stage": "Field Layout", "Task": "BIM-to-field printing", "Product": "Dusty FieldPrinter 2 + FieldPrint", "Company": "Dusty Robotics", "AI Type": "Robotics/Autonomy", "What it does": "Prints multi-trade layout 1:1 on slabs.", "Evidence": "https://aecmag.com/construction/dusty-robotics-enhances-robotic-construction-layout/", "Maturity": "Mature (Gen2)", "Electrical Relevance": "Very High", "Notes": "Big impact for MEP/electrical"}, {"Stage": "Field Layout", "Task": "Autonomous layout printing", "Product": "HP SitePrint", "Company": "HP", "AI Type": "Robotics/Autonomy", "What it does": "Autonomous floor layout printing for walls/MEP points.", "Evidence": "https://www.hp.com/us-en/printers/site-print/layout-robot.html", "Maturity": "Emerging (2024–25)", "Electrical Relevance": "High", "Notes": "Service providers available"}, {"Stage": "Install / Overhead", "Task": "Overhead anchor drilling", "Product": "Hilti Jaibot", "Company": "Hilti", "AI Type": "Robotics", "What it does": "Semi-autonomous drilling from digital plans.", "Evidence": "https://www.hilti.com/content/hilti/W1/US/en/business/business/trends/jaibot.html", "Maturity": "Mature", "Electrical Relevance": "Very High", "Notes": "MEP/HVAC/electrical overhead"}, {"Stage": "Earthwork / Civil", "Task": "Autonomous trenching", "Product": "Exosystem (excavators)", "Company": "Built Robotics", "AI Type": "Robotics/Autonomy", "What it does": "Retrofit kit to enable autonomous trenching.", "Evidence": "https://www.builtrobotics.com/solutions/trenching", "Maturity": "Mature niche", "Electrical Relevance": "Medium", "Notes": "Useful for duct banks/FEEDER ducts"}, {"Stage": "Earthwork / Civil", "Task": "Autonomous pile driving", "Product": "RPD 35", "Company": "Built Robotics", "AI Type": "Robotics/Autonomy", "What it does": "Fully autonomous solar pile driving workflow.", "Evidence": "https://assets.builtrobotics.com/production/public/download/Technical-Specifications-Online.pdf", "Maturity": "Mature niche", "Electrical Relevance": "Low", "Notes": "Solar utility-scale focus"}, {"Stage": "Site Scanning", "Task": "Autonomous site capture", "Product": "Spot + Trimble workflow", "Company": "Boston Dynamics + Trimble", "AI Type": "Robotics + CV", "What it does": "Robot automates scanning/progress capture with Trimble sensors.", "Evidence": "https://bostondynamics.com/industry/construction/", "Maturity": "Mature niche", "Electrical Relevance": "Medium", "Notes": "Good for routine scans indoors"}, {"Stage": "Safety", "Task": "Predictive safety analytics", "Product": "Newmetrix (Oracle CIC)", "Company": "Oracle", "AI Type": "ML/CV", "What it does": "Analyzes field data to predict incidents; part of Oracle CIC.", "Evidence": "https://www.ironpros.com/construction-safety-software/article/22908537/oracle-embeds-newmetrix-safety-risk-ai-in-oracle-construction-intelligence-cloud", "Maturity": "Mature", "Electrical Relevance": "High", "Notes": "Broader Oracle platform"}, {"Stage": "Safety", "Task": "PPE/compliance CV", "Product": "Intenseye", "Company": "Intenseye", "AI Type": "CV/ML", "What it does": "Detects PPE and unsafe acts via existing cameras.", "Evidence": "https://www.intenseye.com/core-ai/ppe-monitoring", "Maturity": "Mature", "Electrical Relevance": "Medium", "Notes": "Privacy/governance needed"}, {"Stage": "Safety", "Task": "Sensor fusion & AI safety", "Product": "Sentri360", "Company": "Everguard.ai", "AI Type": "CV/ML + IoT", "What it does": "Combines CV, RTLS and sensors for proactive safety alerts.", "Evidence": "https://www.everguard.ai/solution/sentri360", "Maturity": "Mature", "Electrical Relevance": "Medium", "Notes": "Used on active jobsites"}, {"Stage": "Cranes / Productivity", "Task": "Crane pick analytics", "Product": "CraneView", "Company": "Versatile.ai", "AI Type": "IoT + ML", "What it does": "Sensor under crane hook delivers productivity insights.", "Evidence": "https://www.versatile.ai/", "Maturity": "Mature", "Electrical Relevance": "Medium", "Notes": "Useful for heavy lifts/prefab logistics"}, {"Stage": "Subsurface / Utilities", "Task": "Non-intrusive utility mapping", "Product": "Exodigo", "Company": "Exodigo", "AI Type": "Sensor fusion + AI", "What it does": "Multi-sensor underground mapping to avoid strikes.", "Evidence": "https://www.exodigo.com/press/exodigo-brings-ai-efficiency-to-infrastructure-industry-closes-96-million-series-b", "Maturity": "Scaling (2025)", "Electrical Relevance": "High", "Notes": "Precon risk reduction"}, {"Stage": "QA/QC & As-Built", "Task": "Field vs BIM deviation detection", "Product": "Imerso", "Company": "Imerso", "AI Type": "CV/ML", "What it does": "Compares scans vs BIM; flags deviations early.", "Evidence": "https://construction.autodesk.com/workflows/construction-software-integrations/imerso-field-vs-bim/", "Maturity": "Mature", "Electrical Relevance": "High", "Notes": "Early error catching"}, {"Stage": "Digital Twin / O&M", "Task": "Reality capture + twins", "Product": "NavVis IVION & services", "Company": "NavVis", "AI Type": "CV/ML + SLAM", "What it does": "Creates navigable twins and building documentation.", "Evidence": "https://www.navvis.com/services/reality-capture", "Maturity": "Mature", "Electrical Relevance": "Medium", "Notes": "Handover & operations"}, {"Stage": "Drones / Inspection", "Task": "Autonomous 3D scanning", "Product": "Skydio 3D Scan", "Company": "Skydio", "AI Type": "AI autonomy + CV", "What it does": "Automated data capture for models/orthos; construction inspections.", "Evidence": "https://www.skydio.com/software/3d-scan", "Maturity": "Mature", "Electrical Relevance": "Medium", "Notes": "Exterior/structural work"}];</script>
+  <script src="app.js"></script>
+</body>
+</html>
